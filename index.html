@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وكيلك الذكي | Agentlly Inspired</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --premium: #f59e0b; /* Altın rengi premium için */
+            --bg: #030712;
+            --card-bg: #111827;
+            --text: #f9fafb;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; position: fixed; width: 100%; top: 0;
+            background: rgba(3, 7, 18, 0.9); backdrop-filter: blur(10px); z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 8%; background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content { max-width: 600px; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; color: #9ca3af; margin-bottom: 30px; }
+
+        /* Sevimli Robot Figürü */
+        .robot-figure {
+            width: 400px; animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white; padding: 15px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: bold; display: inline-block;
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4); }
+
+        /* --- PRICING SECTION --- */
+        .pricing { padding: 100px 8%; text-align: center; }
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin-top: 50px;
+        }
+
+        .price-card {
+            background: var(--card-bg); padding: 40px; border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .price-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .price-card.featured { border: 2px solid var(--primary); transform: scale(1.05); }
+        .price-card.premium-card { border: 2px solid var(--premium); }
+
+        .price-val { font-size: 3rem; font-weight: 800; margin: 20px 0; display: block; }
+        .price-val span { font-size: 1rem; color: #9ca3af; }
+
+        .features-list { list-style: none; text-align: right; margin-bottom: 30px; }
+        .features-list li { margin-bottom: 12px; color: #d1d5db; }
+        .features-list li::before { content: "✦"; color: var(--primary); margin-left: 10px; }
+
+        /* --- ANIMASYONLAR --- */
+        .hidden-left { opacity: 0; transform: translateX(100px); transition: 1.2s; }
+        .hidden-right { opacity: 0; transform: translateX(-100px); transition: 1.2s; }
+        .hidden-bottom { opacity: 0; transform: translateY(50px); transition: 1s; }
+        .show { opacity: 1; transform: translateX(0) translateY(0); }
+
+        /* --- FOOTER --- */
+        footer { padding: 50px 8%; background: #020617; text-align: center; border-top: 1px solid #1f2937; }
+        .contact-box { margin-top: 20px; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 100px; }
+            .robot-figure { width: 250px; margin-top: 50px; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">أجينتلي<span>الذكي</span></a>
+        <a href="https://wa.me/905016640020" class="btn">ابدأ الآن</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content hidden-right">
+            <h1>موظف ذكاء اصطناعي يعمل لأجلك 24/7</h1>
+            <p>لا تفوت أي عميل بعد الآن. نظامنا الذكي يرد، يبيع، ويجدول المواعيد بدلاً عنك على واتساب وإنستغرام بكل سهولة.</p>
+            <a href="#pricing" class="btn">عرض الباقات</a>
+        </div>
+        <div class="hidden-left">
+            <svg class="robot-figure" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="80" fill="#6366f1" opacity="0.1"/>
+                <rect x="60" y="60" width="80" height="70" rx="20" fill="#6366f1"/>
+                <circle cx="85" cy="85" r="8" fill="white"/>
+                <circle cx="115" cy="85" r="8" fill="white"/>
+                <path d="M80 110 Q100 125 120 110" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="90" y="40" width="20" height="20" rx="5" fill="#a855f7"/>
+                <path d="M100 20 L100 40" stroke="#a855f7" stroke-width="4"/>
+                <circle cx="100" cy="15" r="5" fill="#f59e0b"/>
+            </svg>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2 class="section-title hidden-bottom">اختر الباقة المناسبة لنمو عملك</h2>
+        <div class="pricing-grid">
+            
+            <div class="price-card hidden-right">
+                <h3>الباقة الأساسية</h3>
+                <span class="price-val">700$<span> / مرة واحدة</span></span>
+                <ul class="features-list">
+                    <li>ربط واتساب بزنس</li>
+                    <li>ردود تلقائية ذكية</li>
+                    <li>لوحة تحكم واحدة</li>
+                    <li>دعم فني لمدة شهر</li>
+                </ul>
+                <a href="https://wa.me/905016640020" class="btn">اشترك الآن</a>
+            </div>
+
+            <div class="price-card featured hidden-bottom">
+                <h3>الباقة المتقدمة</h3>
+                <span class="price-val">1000$<span> / مرة واحدة</span></span>
+                <ul class="features-list">
+                    <li>كل مميزات الأساسية</li>
+                    <li>ذكاء اصطناعي تفاعلي (AI)</li>
+                    <li>ربط إنستغرام وفيسبوك</li>
+                    <li>تدريب البوت على بياناتك</li>
+                </ul>
+                <a href="https://wa.me/905016640020" class="btn">الأكثر طلباً</a>
+            </div>
+
+            <div class="price-card premium-card hidden-left">
+                <h3 style="color: var(--premium);">الباقة الاحترافية</h3>
+                <span class="price-val">1500$<span> / مرة واحدة</span></span>
+                <ul class="features-list">
+                    <li>كل مميزات المتقدمة</li>
+                    <li>نظام حجز مواعيد تلقائي</li>
+                    <li>تحليل بيانات العملاء</li>
+                    <li>دعم فني VIP 24/7</li>
+                </ul>
+                <a href="https://wa.me/905016640020" class="btn" style="background: var(--premium);">امتلك النظام الآن</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>هل لديك استفسار؟ تواصل معنا مباشرة</p>
+        <div class="contact-box">
+            📞 5016640020
+        </div>
+        <p style="margin-top: 30px; opacity: 0.5;">جميع الحقوق محفوظة © 2026</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.hidden-left, .hidden-right, .hidden-bottom').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
